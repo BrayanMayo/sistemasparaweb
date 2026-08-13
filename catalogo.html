@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CapZone | Catálogo</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="header">
+<div class="logo-container">
+<img src="img/logo.png" alt="Logo de CapZone" class="logo">
+<h1>CapZone</h1>
+</div>
+<nav class="nav">
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="catalogo.html" class="active">Catálogo</a></li>
+<li><a href="nosotros.html">Nosotros</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+</nav>
+</header>
+<main class="main-content">
+<h2>Catálogo de Productos</h2>
+<!-- Tabla comparativa de especificaciones -->
+<section class="tabla-seccion">
+<h3>Comparativa de Estilos</h3>
+<table class="tabla-productos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Estilo</th>
+<th>Material</th>
+<th>Ajuste</th>
+<th>Precio</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snapback Streetwear</td>
+<td>Urbano</td>
+<td>100% Algodón</td>
+<td>Broche Plástico</td>
+<td>$450.00 MXN</td>
+<td><button class="btn-comprar" onclick="agregarAlCarrito('Snapback Streetwear', 450)">Agregar</button></td>
+</tr>
+<tr>
+<td>Trucker Vintage</td>
+<td>Retro / Malla</td>
+<td>Poliéster / Malla</td>
+<td>Broche Plástico</td>
+<td>$380.00 MXN</td>
+<td><button class="btn-comprar" onclick="agregarAlCarrito('Trucker Vintage', 380)">Agregar</button></td>
+</tr>
+<tr>
+<td>Baseball Classic</td>
+<td>Deportivo</td>
+<td>Algodón / Poliéster</td>
+<td>Hebilla Metálica</td>
+<td>$420.00 MXN</td>
+<td><button class="btn-comprar" onclick="agregarAlCarrito('Baseball Classic', 420)">Agregar</button></td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- Sección Carrito de Compras -->
+<section class="carrito-container">
+<h3>Carrito de Compras</h3>
+<ul id="lista-carrito">
+<!-- Se llena dinámicamente -->
+</ul>
+<p><strong>Total:</strong> $<span id="total-carrito">0.00</span> MXN</p>
+<div class="acciones-carrito">
+<button class="btn btn-vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+<button class="btn btn-comprar-main" onclick="abrirModalCompra()">Realizar Compra</button>
+</div>
+</section>
+<!-- Sección Tabla Registrada (Inicialmente Oculta) -->
+<section class="seccion-tabla" id="seccionTabla" style="display: none; margin-top: 30px;">
+<h3>Usuarios / Ventas Registradas</h3>
+<table border="1" id="tablaUsuarios" style="width: 100%; text-align: left; border-collapse: collapse;">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Correo</th>
+<th>Fecha</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody id="contenidoTabla">
+<!-- Se llena automáticamente al confirmar la compra -->
+</tbody>
+</table>
+</section>
+</main>
+<!-- Modal Formulario de Compra -->
+<div id="modalCompra" class="modal">
+<div class="modal-content">
+<span class="close-btn" onclick="cerrarModalCompra()">&times;</span>
+<h2>Datos para la Compra en Línea</h2>
+<form id="formCheckout">
+<div class="form-group">
+<label for="nombreCliente">Nombre Completo:</label>
+<input type="text" id="nombreCliente" required placeholder="Ej. Brayan Mayorga">
+</div>
+<div class="form-group">
+<label for="correoCliente">Correo Electrónico:</label>
+<input type="email" id="correoCliente" required placeholder="correo@ejemplo.com">
+</div>
+<div class="form-group">
+<label for="direccionCliente">Dirección de Envío:</label>
+<input type="text" id="direccionCliente" required placeholder="Calle, Número, Colonia, C.P.">
+</div>
+<div class="form-group">
+<label for="tarjetaCliente">Número de Tarjeta (16 dígitos):</label>
+<input type="text" id="tarjetaCliente" required maxlength="16" pattern="[0-9]{16}" placeholder="1234567890123456">
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="expCliente">Vencimiento (MM/AA):</label>
+<input type="text" id="expCliente" required placeholder="12/28" maxlength="5">
+</div>
+<div class="form-group">
+<label for="cvvCliente">CVV:</label>
+<input type="password" id="cvvCliente" required maxlength="3" placeholder="123">
+</div>
+</div>
+<button type="submit" class="btn">Confirmar y Pagar</button>
+</form>
+</div>
+</div>
+<footer class="footer">
+<p>&copy; 2026 CapZone - Todos los derechos reservados.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
